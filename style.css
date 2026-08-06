@@ -1,3 +1,21 @@
+:root{
+ --font-main:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+ --bg:rgb(50, 0, 0);
+ --surface:rgba(94, 0, 0, 0.9);
+ --header:rgb(94,0,0);
+ --text:#e0e0e0;
+ --text-soft:#ccc;
+ --muted:#555;
+ --h1:#a89700; --h2:#a89700; --h3:#a89700;
+ --accent:#ffdd00; --accent2:#ffdd00;
+ --radius:12px; --radius-lg:18px; --pill:999px;
+ --shadow-header:0 0 20px rgba(255,221,0,.43),0 8px 32px rgba(0,0,0,.5);
+ --shadow-section:0 0 15px rgba(255,0,110,.18),0 8px 32px rgba(0,0,0,.5);
+ --transition:.25s ease;
+ --sombra-texto: 0 0 0 rgba(255, 208, 0, 0.6);
+ --sombra-texto2: 0 0 0 rgba(255, 208, 0, 0.6);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -11,9 +29,10 @@ html {
 }
 
 body {
-    background: linear-gradient(135deg, #000000 0%,#292929 100%);
-    color: #e0e0e0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /*background: linear-gradient(135deg, var(--bg) 0%,#292929 100%); */
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
     min-height: 100vh;
     overflow-x: hidden;
     width: 100%;
@@ -26,12 +45,15 @@ body {
 }
 
 header {
-    background: rgba(7, 7, 31, 0.9);
-    border-left: 1px solid #00ff88;
+    /*background: var(--surface);*/
+    background: var(--header);
+    /*border-left: 1px solid var(--h3); */
+    border-left: 1px solid var(--accent2);
     padding: 10px 10px 25px 10px;
     margin-bottom: 10px;
-    border-radius: 12px;
-    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3), 0 8px 32px rgba(0, 0, 0, 0.5);
+    border-radius: var(--radius);
+    /*box-shadow: 0 0 20px rgba(0, 255, 136, 0.3), 0 8px 32px rgba(0, 0, 0, 0.5);*/
+    box-shadow: var(--shadow-header);
     backdrop-filter: blur(10px);
     width: 100%;
 }
@@ -42,13 +64,21 @@ header {
     justify-content: space-between;
     width: 100%;
     padding: 0 1rem;
-    gap: 2rem;
+    gap: 24px;
     min-width: 0;
+}
+
+
+span {
+    font-style: italic;
+    color: var(--muted);
 }
 
 .header-content h1 {
     margin: 0;
     font-size: 1.8rem;
+    flex: 0 0 auto;
+
 }
 
 .header-content p {
@@ -57,24 +87,26 @@ header {
 }
 
 h1 {
-    color: #00ff88;
+    /* color: var(--h3); */
+    color: var(--h1);
     font-size: 2.4em;
-    text-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+    /*text-shadow: 0 0 10px rgba(0, 255, 136, 0.6); */
+    text-shadow: var(--sombra-texto);
     margin-bottom: 10px;
 }
 
 h2 {
-    color: #00d4ff;
+    color: var(--h2);
     font-size: 1.6em;
-    text-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+    text-shadow: var(--sombra-texto2);
     margin-top: 0;
     margin-bottom: 15px;
-    border-bottom: 2px solid #ff006e;
+    border-bottom: 2px solid var(--accent);
     padding-bottom: 10px;
 }
 
 h3 {
-    color: #00ff88;
+    color: var(--h3);
     font-size: 1.15em;
     margin-top: 0;
 }
@@ -85,27 +117,30 @@ main {
 }
 
 section {
-    background: rgba(7, 7, 31, 0.9);
+    background: var(--surface);
     padding: 30px;
-    border-radius: 12px;
-    border-left: 3px solid #ff006e;
-    box-shadow: 0 0 15px rgba(255, 0, 110, 0.18), 0 8px 32px rgba(0, 0, 0, 0.5);
+    border-radius: var(--radius);
+    border-left: 3px solid var(--accent);
+    box-shadow: var(--shadow-section);
     backdrop-filter: blur(10px);
 }
 
 .site-nav {
     display: flex;
+    flex: 1;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1.5rem;
+    gap: 16px;
     margin-top: 20px;
     min-width: 0;
 }
 
 .site-nav a {
     padding: 15px 30px;
-    border: 1px solid rgba(0, 255, 136, 0.6);
-    border-radius: 999px;
+    /*border: 1px solid rgba(0, 255, 136, 0.6);*/
+    border: 1px solid rgba(255, 234, 0, 0.713);
+    border-radius: var(--pill);
+    /*background: rgba(0, 255, 136, 0.07);*/
     background: rgba(0, 255, 136, 0.07);
     color: #d9ffeb;
     text-decoration: none;
@@ -136,7 +171,7 @@ section {
 .perfil {
     width: 100%;
     max-width: 260px;
-    border-radius: 18px;
+    border-radius: var(--radius-lg);
     border: 3px solid rgba(0, 255, 136, 0.25);
     box-shadow: 0 0 20px rgba(0, 255, 136, 0.15);
 }
@@ -194,10 +229,10 @@ section {
     box-shadow: 0 0 16px rgba(0, 212, 255, 0.15);}
 
 button {
-    background: linear-gradient(135deg, #00ff88, #00d4ff);
+    background: linear-gradient(135deg, var(--h3), var(--h2));
     color: #06121f;
     border: none;
-    border-radius: 999px;
+    border-radius: var(--pill);
     padding: 12px 20px;
     font-weight: 700;
     cursor: pointer;
@@ -241,7 +276,7 @@ button:hover {
     object-fit: cover;
     flex-shrink: 0;
 
-    border-radius: 12px;
+    border-radius: var(--radius);
 }
 
 .proyecto-info {
@@ -337,7 +372,7 @@ li {
   border-radius: 8px;
   text-decoration: none;
   font-weight: bold;
-  transition: 0.3s;
+  transition: var(--transition);
 }
 
 .btn.whatsapp {
