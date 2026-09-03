@@ -269,7 +269,7 @@ function App() {
 
                     </nav>
 
-                    <a href="https://github.com/franyapu" className="nav-button">
+                    <a href="https://github.com/franyapu" className="nav-button" target="_blank" rel="noreferrer">
                         GitHub
                     </a>
 
