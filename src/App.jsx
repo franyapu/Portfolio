@@ -269,8 +269,8 @@ function App() {
 
                     </nav>
 
-                    <a href="#contacto" className="nav-button">
-                        Hablemos
+                    <a href="https://github.com/franyapu" className="nav-button">
+                        GitHub
                     </a>
 
                     <button

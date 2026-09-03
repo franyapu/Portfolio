@@ -438,6 +438,16 @@ img {
         both;
 }
 
+.hero-content h1 {
+    line-height: 1.1;
+    overflow: visible;
+}
+
+.hero-content h1 span {
+    display: inline-block;
+    line-height: 1.1;
+}
+
 
 .availability {
     display: inline-flex;
